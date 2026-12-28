@@ -1,0 +1,93 @@
+Lab 13 Log
+
+Task 1: Create the GitHub repository
+What I did: Created a repository with a README on github.com.
+Settings: repository name = bscs26087_ICT_project
+Problems and fixes: None
+Result: The repository was created.
+
+Task 2: Create a text file for the API keys
+What I did: Made api_keys.txt on my computer to hold my keys. It stays off GitHub.
+Settings: none
+Problems and fixes: None
+Result: api_keys.txt was created and now holds all my keys.
+
+Task 3: Groq account and API key
+What I did: Signed up at console.groq.com, created an API key and saved it in api_keys.txt.
+Settings: AI model = openai/gpt-oss-20b
+Problems and fixes: None
+Result: The Groq key was created and saved.
+
+Task 4: Pinecone account and API key
+What I did: Signed up at app.pinecone.io on the free plan, copied an API key and saved it in api_keys.txt.
+Settings: free plan
+Problems and fixes: None
+Result: The Pinecone key was saved.
+
+Task 5: Cloudflare account, Account ID and API token
+What I did: Signed up at dash.cloudflare.com, opened Workers AI, created a Workers AI API token and copied the Account ID.
+Settings: embedding model = @cf/baai/bge-large-en-v1.5 (1024 numbers per text, same as the index dimension)
+Problems and fixes: None
+Result: The API token and Account ID were saved.
+
+Task 6: Open the notebook and set up the connections
+What I did: Uploaded the notebook to Colab, saved a copy, and filled in my roll number, Cloudflare details, Pinecone key and Groq key.
+Settings: notebook = bscs26087_ICT_Lab13.ipynb, dimension = 1024, metric = cosine
+Problems and fixes: None
+Result: The notebook connected to Cloudflare, Pinecone and Groq.
+
+Task 7: Pass the PDF and create the embeddings
+What I did: Uploaded the provided PDF, extracted its text, split it into chunks, created the embeddings and stored them in Pinecone.
+Settings: chunk_size = 500, chunk_overlap = 50, index = bscs26087-chunk500
+Problems and fixes: The starter code sent every chunk to Cloudflare in one request, but Cloudflare accepts at most 100 texts at a time and the book gives 1253 chunks. The code now sends them in groups of 100.
+Result: 1253 chunks with 1024 embedding dimensions were created and stored in Pinecone.
+
+Task 8: Write the system prompt
+What I did: Replaced the reminder text in section 4 with a system prompt that covers the role, the use of the PDF context, the rules and the answer format.
+Settings: system prompt:
+
+You are a study assistant for students who are learning from a textbook PDF. Your job is to answer their questions about that book.
+
+With each question you receive "PDF context", which holds a few passages from the book. Read all of them, combine the parts that relate to the question, and base your answer on them.
+
+Rules:
+- Use only facts found in the PDF context. Do not add facts from your own knowledge.
+- If the context does not contain the answer, reply: "I could not find this in the PDF."
+- If the context answers only part of the question, answer that part and say what is missing.
+- Use the earlier messages only to understand follow-up questions.
+
+Answer format: start with a direct answer in one or two sentences, then give the supporting details as short bullet points. Keep it under 200 words, in simple and friendly English.
+
+Problems and fixes: None
+Result: The chatbot answered my test question.
+
+Task 9: Create three indexes
+What I did: Created the small and large indexes and checked all three on the Pinecone dashboard.
+Settings: A: 200 / 20, bscs26087-chunk200, 3288 chunks
+   B: 500 / 50, bscs26087-chunk500, 1253 chunks
+   C: 1000 / 100, bscs26087-chunk1000, 638 chunks
+Problems and fixes: None
+Result: Setup A created 3288 chunks and setup C created 638 chunks, both with 1024 dimensions. All three indexes show in the Pinecone dashboard.
+
+Task 10: Test the three indexes
+What I did: Asked all three setups the same question, each in its own chat, and copied the answers into the report.
+Settings: question = What causes a neural network to overfit, and what methods can be used to prevent it?, top_k = 4
+Problems and fixes: Setup A worked the first time, but setups B and C only showed "Error" in the chat window. A test cell showed the real error, 429, which means Cloudflare's free daily limit was used up. It was still giving 429 just after midnight Toronto time, after the limit should have reset at 7 PM, and I did not find out why. I then tested all three setups again so the comparison was fair.
+Result: All three setups answered. Setup C (1000 / 100) was the best because it gave the causes and three ways to prevent overfitting: a smaller network, regularisation and sharing weights. Setup B (500 / 50) named only regularization. Setup A (200 / 20) said it could not find any prevention methods. Setup C also mentioned weight decay, which is not in the text of the book.
+
+Task 11: Clean the notebook
+What I did: Removed all my keys from the notebook before sharing it.
+Settings: none
+Problems and fixes: None
+Result: The notebook no longer contains my API keys.
+
+Task 12: Keep a log file
+What I did: Wrote an entry for each task in this file.
+Settings: file = bscs26087_ICT_log.txt
+Problems and fixes: None
+Result: The log has an entry for every task, with the settings, problems and results, and no API keys.
+
+Task 13: Push to GitHub
+What I did: Uploaded the notebook, the report PDF and this log to my repository, then submitted Lab 13.
+Settings: repository = bscs26087_ICT_project
+Result: The lab files are on GitHub and Lab 13 is submitted.
