@@ -4,5 +4,3 @@ groq
 pinecone
 requests
 python-dotenv
-torch
-transformers
